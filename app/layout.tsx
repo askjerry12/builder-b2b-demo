@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
+import { builder } from "@builder.io/sdk";
+import { BuilderSection } from "../components/BuilderSection";
 import "./globals.css";
+
+builder.init(process.env.NEXT_PUBLIC_BUILDER_API_KEY!);
 
 export const metadata: Metadata = {
   title: "FlowStack — Enterprise Platform",
@@ -22,6 +26,8 @@ function Header() {
               <a href="#" className="text-sm font-medium text-gray-600 hover:text-gray-900 transition">Product</a>
               <a href="#" className="text-sm font-medium text-gray-600 hover:text-gray-900 transition">Solutions</a>
               <a href="#" className="text-sm font-medium text-gray-600 hover:text-gray-900 transition">Pricing</a>
+              <a href="/blog" className="text-sm font-medium text-gray-600 hover:text-gray-900 transition">Blog</a>
+              <a href="/resources" className="text-sm font-medium text-gray-600 hover:text-gray-900 transition">Resources</a>
               <a href="#" className="text-sm font-medium text-gray-600 hover:text-gray-900 transition">Docs</a>
               <a href="#" className="text-sm font-medium text-gray-600 hover:text-gray-900 transition">Enterprise</a>
             </nav>
@@ -78,10 +84,13 @@ function Footer() {
   );
 }
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const announcementBar = await builder.get("announcement-bar").toPromise().catch(() => null);
+
   return (
     <html lang="en">
       <body className="antialiased">
+        {announcementBar && <BuilderSection content={announcementBar} model="announcement-bar" />}
         <Header />
         <main>{children}</main>
         <Footer />

@@ -88,7 +88,7 @@ Open [http://localhost:3000](http://localhost:3000) — you should see the FlowS
 
 ---
 
-## Custom Components (12)
+## Custom Components (13)
 
 All registered in `builder-registry.ts` with full input definitions, so editors can configure every prop from the Visual Editor sidebar:
 
@@ -106,6 +106,7 @@ All registered in `builder-registry.ts` with full input definitions, so editors 
 | **CTASection** | Call-to-action banner | heading, description, primaryCta, secondaryCta, backgroundColor |
 | **AnnouncementBar** | Dismissible top banner | message, linkText, linkUrl, backgroundColor, dismissible |
 | **ContactForm** | Configurable contact form (visual only) | title, subtitle, fields (list: label, type, placeholder), submitText |
+| **DataBoundCard** | Card with bindable inputs for dynamic data | title, description, imageUrl, linkUrl, linkText, category |
 
 ---
 
@@ -143,6 +144,62 @@ npm run lint     # Run ESLint
 
 ### Other platforms
 Works anywhere Next.js runs: Netlify, AWS Amplify, Railway, Docker, etc.
+
+---
+
+## Dynamic Routes with Slugs
+
+The `/blog` section demonstrates dynamic routing with Builder Section models:
+
+- **`app/blog/page.tsx`** — Lists all `blog-article` entries using `builder.getAll()`, displaying title, excerpt, author, date, and image
+- **`app/blog/[slug]/page.tsx`** — Fetches a single blog article by its `data.slug` field using `builder.get()` with a query filter
+
+### Setup in Builder
+1. Create a **Section** model called `blog-article`
+2. Add custom fields: `slug` (text, required), `title` (text), `excerpt` (long text), `author` (text), `date` (date), `image` (file)
+3. Create entries and design their visual layout in the Visual Editor
+
+---
+
+## Section Model Integration
+
+The layout (`app/layout.tsx`) fetches an **announcement-bar** Section model server-side and renders it above the header using the `BuilderSection` client component.
+
+- **`components/BuilderSection.tsx`** — A lightweight client component that wraps `BuilderComponent` for rendering Section model content
+- Content is fetched server-side in the layout and passed as a prop — no client-side fetch needed
+
+### Setup in Builder
+1. Create a **Section** model called `announcement-bar`
+2. Design your announcement bar content in the Visual Editor
+3. It will automatically appear at the top of every page
+
+---
+
+## Data Model Integration
+
+The `/resources` page demonstrates fetching structured data from Builder Data models:
+
+- **`app/resources/page.tsx`** — Fetches entries from a `resource` Data model and renders them as cards
+
+### Setup in Builder
+1. Create a **Data** model called `resource`
+2. Add custom fields: `title` (text), `description` (long text), `category` (text), `url` (url), `icon` (text/emoji)
+3. Create entries — they appear automatically on the `/resources` page
+
+---
+
+## Data Binding with Custom Components
+
+The `DataBoundCard` component demonstrates how to create components whose inputs can be bound to API data in the Visual Editor:
+
+- **`components/builder/DataBoundCard.tsx`** — A card component with title, description, image, link, and category inputs
+- All inputs can be **statically set** or **bound to dynamic data** (e.g., from a Data model or API) using Builder's data binding UI
+
+### Using Data Binding in Builder
+1. Drag a `DataBoundCard` onto a page
+2. Click any input field → click the **binding icon** (chain link)
+3. Write a binding expression like `state.apiData.title` to pull from fetched API data
+4. Use Builder's **Data** tab to connect an API endpoint, then bind card fields to the response
 
 ---
 

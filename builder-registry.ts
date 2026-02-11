@@ -14,6 +14,7 @@ import IntegrationGrid from "./components/builder/IntegrationGrid";
 import AnnouncementBar from "./components/builder/AnnouncementBar";
 import ComparisonTable from "./components/builder/ComparisonTable";
 import ContactForm from "./components/builder/ContactForm";
+import DataBoundCard from "./components/builder/DataBoundCard";
 
 builder.init(process.env.NEXT_PUBLIC_BUILDER_API_KEY!);
 
@@ -279,6 +280,18 @@ Builder.registerComponent(ComparisonTable, {
         { name: "values", type: "list", subFields: [{ name: "value", type: "string" }] },
       ],
     },
+  ],
+});
+
+Builder.registerComponent(DataBoundCard, {
+  name: "DataBoundCard",
+  inputs: [
+    { name: "title", type: "string", defaultValue: "Card Title", helperText: "Bind this to API data for dynamic content" },
+    { name: "description", type: "longText", defaultValue: "Card description goes here." },
+    { name: "imageUrl", type: "file", allowedFileTypes: ["jpeg", "jpg", "png", "webp"], helperText: "Upload or bind to an API image URL" },
+    { name: "linkUrl", type: "url", defaultValue: "#" },
+    { name: "linkText", type: "string", defaultValue: "Learn more" },
+    { name: "category", type: "string", defaultValue: "Guide" },
   ],
 });
 
